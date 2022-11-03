@@ -1,11 +1,13 @@
 # 1. 创建根证书
-`#创建根证书私钥：
+`
+#创建根证书私钥：
 openssl genrsa -out root.key 2048
  
 #创建根证书请求文件：
 openssl req -new -out root.csr -key root.key
 #创建根证书：
-openssl x509 -req -in root.csr -out root.crt -signkey root.key -CAcreateserial -days 3650`
+openssl x509 -req -in root.csr -out root.crt -signkey root.key -CAcreateserial -days 3650
+`
 
 在Common Name可填写为root，其余项随意填写保持一致，密码不用填写
 # 2. 根据根证书创建服务端证书
